@@ -4,7 +4,10 @@
    スマートフォン優先
 =========================== */
 
-/* 全体設定 */
+/* ===========================
+   全体設定
+=========================== */
+
 *,
 *::before,
 *::after {
@@ -100,7 +103,10 @@ body {
     width: 100%;
 }
 
-/* カード共通 */
+/* ===========================
+   メニューボタン共通
+=========================== */
+
 .menu-card {
     position: relative;
 
@@ -108,10 +114,12 @@ body {
     align-items: center;
 
     width: 100%;
+    height: 96px;
     min-width: 0;
-    min-height: 105px;
+    min-height: 96px;
+    max-height: 96px;
 
-    padding: 14px 12px;
+    padding: 10px;
 
     border: none;
     border-radius: 16px;
@@ -123,12 +131,17 @@ body {
 
     cursor: pointer;
 
+    overflow: hidden;
+
     transition:
         transform 0.15s ease,
         box-shadow 0.15s ease;
 }
 
-/* アイコン */
+/* ===========================
+   メニューアイコン
+=========================== */
+
 .menu-icon {
     flex-shrink: 0;
 
@@ -136,13 +149,18 @@ body {
     align-items: center;
     justify-content: center;
 
-    width: 38px;
-    margin-right: 9px;
+    width: 30px;
+    min-width: 30px;
 
-    font-size: 27px;
+    margin-right: 7px;
+
+    font-size: 23px;
 }
 
-/* メニュー文字 */
+/* ===========================
+   メニュー文字
+=========================== */
+
 .menu-text {
     display: flex;
     flex-direction: column;
@@ -152,33 +170,26 @@ body {
 }
 
 .menu-text strong {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    line-height: 1.5;
+    line-height: 1.4;
 
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
-.menu-text small {
-    margin-top: 4px;
+/* ===========================
+   メニュー矢印
+=========================== */
 
-    color: #758078;
-
-    font-size: 10px;
-    line-height: 1.5;
-
-    overflow-wrap: anywhere;
-}
-
-/* 矢印 */
 .menu-arrow {
     flex-shrink: 0;
 
-    margin-left: 4px;
+    margin-left: 2px;
 
     color: rgba(38, 53, 44, 0.4);
 
-    font-size: 21px;
+    font-size: 18px;
 }
 
 /* ===========================
@@ -296,7 +307,10 @@ body {
     border-color: #75A486;
 }
 
-/* 投稿ボタン周辺 */
+/* ===========================
+   投稿ボタン周辺
+=========================== */
+
 .message-form-footer {
     display: flex;
     align-items: center;
@@ -314,7 +328,10 @@ body {
     font-size: 11px;
 }
 
-/* 投稿ボタン */
+/* ===========================
+   投稿ボタン
+=========================== */
+
 .message-form-footer button {
     flex-shrink: 0;
 
@@ -394,7 +411,10 @@ body {
     text-align: right;
 }
 
-/* 編集・削除 */
+/* ===========================
+   編集・削除
+=========================== */
+
 .message-actions {
     display: flex;
     justify-content: flex-end;
@@ -426,7 +446,10 @@ body {
     color: #B65A5A;
 }
 
-/* 読み込み・空表示 */
+/* ===========================
+   読み込み・空表示
+=========================== */
+
 .message-loading,
 .message-empty {
     margin: 12px 0;
@@ -468,7 +491,10 @@ body {
     -webkit-backdrop-filter: blur(12px);
 }
 
-/* 家計簿入力ボタン */
+/* ===========================
+   家計簿入力ボタン
+=========================== */
+
 .fixed-input button {
     display: flex;
     align-items: center;
@@ -525,32 +551,29 @@ body {
     }
 
     .menu-card {
-        padding: 12px 8px;
-        min-height: 100px;
+        padding: 8px;
     }
 
     .menu-icon {
-        width: 30px;
-        margin-right: 6px;
-        font-size: 23px;
+        width: 26px;
+        min-width: 26px;
+
+        margin-right: 5px;
+
+        font-size: 21px;
     }
 
     .menu-text strong {
         font-size: 12px;
     }
 
-    .menu-text small {
-        font-size: 9px;
-    }
-
     .menu-arrow {
-        font-size: 18px;
+        font-size: 17px;
     }
 
     .message-board {
         padding: 12px;
     }
-
 }
 
 /* ===========================
@@ -564,12 +587,19 @@ body {
     }
 
     .menu-card {
+        height: 125px;
         min-height: 125px;
+        max-height: 125px;
+
         padding: 18px;
     }
 
     .menu-icon {
         width: 45px;
+        min-width: 45px;
+
+        margin-right: 9px;
+
         font-size: 32px;
     }
 
@@ -577,8 +607,8 @@ body {
         font-size: 16px;
     }
 
-    .menu-text small {
-        font-size: 11px;
+    .menu-arrow {
+        font-size: 21px;
     }
 
     .message-board {
@@ -595,8 +625,11 @@ body {
     .fixed-input button:hover {
         background: #2F6845;
     }
-
 }
+
+/* ===========================
+   バージョン情報
+=========================== */
 
 .app-version {
     margin: 25px 0 10px;
@@ -604,22 +637,4 @@ body {
     color: #A0AAA2;
     font-size: 11px;
     text-align: center;
-}
-/* ===========================
-   スマホ表示のメニュー列数を固定
-=========================== */
-
-@media screen and (max-width: 767px) {
-    .home-main .home-section .menu {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px;
-        width: 100%;
-    }
-
-    .home-main .home-section .menu > .menu-card {
-        display: flex;
-        width: 100%;
-        min-width: 0;
-    }
 }
