@@ -597,3 +597,11 @@ body {
     }
 
 }
+
+.app-version {
+    margin: 25px 0 10px;
+
+    color: #A0AAA2;
+    font-size: 11px;
+    text-align: center;
+}
