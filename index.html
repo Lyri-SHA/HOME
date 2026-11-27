@@ -1,77 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>家計簿アプリ</title>
+    <title>家計簿アプリ</title>
 
-<link rel="stylesheet" href="CSS/common.css">
+    <link rel="stylesheet" href="CSS/common.css">
 
-<link rel="stylesheet" href="CSS/style_index.css">
+    <link rel="stylesheet" href="CSS/style_index.css">
 
 </head>
 
-
 <body>
 
-    <h1>
-        家計簿アプリ
-    </h1>
+    <!-- ===========================
+         ヘッダー
+    ============================ -->
 
-<footer class="app-version">
+    <header class="home-header">
 
-    v1.0.1
+        <h1>家計簿アプリ</h1>
 
-</footer>
-
-
-<div class="menu">
+    </header>
 
 
-<button onclick="location.href='Pages/input.html'">
-    家計簿入力
-</button>
+    <main class="home-main">
+
+        <!-- ===========================
+             生活サポート
+        ============================ -->
+
+        <section class="home-section">
+
+            <h2 class="section-title">生活サポート</h2>
+
+            <div class="menu">
+
+                <!-- 買い物メモ -->
+                <button
+                    type="button"
+                    class="menu-card shopping-card"
+                    onclick="location.href='Pages/shopping.html'"
+                >
+                    <span class="menu-icon">🛒</span>
+
+                    <span class="menu-text">
+                        <strong>買い物メモ</strong>
+                        <small>買うものを家族で共有</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
 
 
-<button onclick="location.href='Pages/balance.html'">
-    残高登録
-</button>
+                <!-- 献立ガチャ -->
+                <button
+                    type="button"
+                    class="menu-card menu-gacha-card"
+                    onclick="location.href='Pages/menu_gacha.html'"
+                >
+                    <span class="menu-icon">🍳</span>
+
+                    <span class="menu-text">
+                        <strong>献立ガチャ</strong>
+                        <small>今日のメニューを決めよう</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
+
+            </div>
+
+        </section>
 
 
-<button onclick="location.href='Pages/graph.html'">
-    支出グラフ
-</button>
+        <!-- ===========================
+             家族の伝言板
+        ============================ -->
+
+        <section class="message-board">
+
+            <div class="message-board-heading">
+
+                <div>
+                    <h2>📌 家族の伝言板</h2>
+
+                    <p>
+                        家族への予定や連絡を共有しよう
+                    </p>
+                </div>
+
+            </div>
 
 
-<button onclick="location.href='Pages/balance_graph.html'">
-    残高遷移グラフ
-</button>
+            <!-- 投稿入力 -->
+
+            <div class="message-form">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="予定や伝言を入力してください..."
+                    maxlength="1000"
+                ></textarea>
 
 
-<button onclick="location.href='Pages/credit.html'">
-    クレジット履歴
-</button>
+                <div class="message-form-footer">
 
-</div>
+                    <span id="messageCount">
+                        0 / 1000
+                    </span>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+                    <button
+                        type="button"
+                        id="messageSubmit"
+                        onclick="submitMessage()"
+                    >
+                        投稿する
+                    </button>
 
-<script src="JS/supabase.js"></script>
+                </div>
 
-<script src="JS/credit_auto_payment.js"></script>
-
-<script src="JS/common.js"></script>
+            </div>
 
 
-<script>
+            <!-- 投稿一覧 -->
 
-processCreditPayments();
+            <div
+                id="messageList"
+                class="message-list"
+            >
 
-</script>
+                <p class="message-loading">
+                    伝言を読み込んでいます...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===========================
+             家計簿管理
+        ============================ -->
+
+        <section class="home-section">
+
+            <h2 class="section-title">家計簿管理</h2>
+
+            <div class="menu">
+
+                <!-- 残高登録 -->
+                <button
+                    type="button"
+                    class="menu-card balance-card"
+                    onclick="location.href='Pages/balance.html'"
+                >
+                    <span class="menu-icon">💰</span>
+
+                    <span class="menu-text">
+                        <strong>残高登録</strong>
+                        <small>口座や残高を管理</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
+
+
+                <!-- 支出グラフ -->
+                <button
+                    type="button"
+                    class="menu-card graph-card"
+                    onclick="location.href='Pages/graph.html'"
+                >
+                    <span class="menu-icon">📊</span>
+
+                    <span class="menu-text">
+                        <strong>支出グラフ</strong>
+                        <small>毎月の支出を確認</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
+
+
+                <!-- 残高推移グラフ -->
+                <button
+                    type="button"
+                    class="menu-card balance-graph-card"
+                    onclick="location.href='Pages/balance_graph.html'"
+                >
+                    <span class="menu-icon">📈</span>
+
+                    <span class="menu-text">
+                        <strong>残高推移グラフ</strong>
+                        <small>口座残高の変化を確認</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
+
+
+                <!-- クレジット履歴 -->
+                <button
+                    type="button"
+                    class="menu-card credit-card"
+                    onclick="location.href='Pages/credit.html'"
+                >
+                    <span class="menu-icon">💳</span>
+
+                    <span class="menu-text">
+                        <strong>クレジット履歴</strong>
+                        <small>カード利用履歴を確認</small>
+                    </span>
+
+                    <span class="menu-arrow">›</span>
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===========================
+         家計簿入力ボタン
+         画面下部に固定
+    ============================ -->
+
+    <footer class="fixed-input">
+
+        <button
+            type="button"
+            onclick="location.href='Pages/input.html'"
+        >
+            ＋ 家計簿入力
+        </button>
+
+    </footer>
+
+
+    <!-- ===========================
+         JavaScript
+    ============================ -->
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <script src="JS/supabase.js"></script>
+
+
+    <!-- クレジット自動引き落とし -->
+    <script src="JS/credit_auto_payment.js"></script>
+
+
+    <!-- 共通処理 -->
+    <script src="JS/common.js"></script>
+
+
+    <!-- 家族の伝言板 -->
+    <script src="JS/message_board.js"></script>
+
+
+    <!-- クレジット自動処理 -->
+    <script>
+
+        processCreditPayments();
+
+    </script>
 
 
 </body>

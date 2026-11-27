@@ -1,29 +1,502 @@
+
 /* ===========================
-   トップ画面専用CSS
+   ホーム画面専用CSS
+   スマートフォン優先
 =========================== */
 
+/* 全体設定 */
+* {
+    box-sizing: border-box;
+}
 
-/* メニュー */
+body {
+    margin: 0;
+    min-height: 100vh;
 
-.menu {
+    background: #F5F7F5;
+    color: #26352C;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Noto Sans JP",
+        sans-serif;
+}
+
+/* ===========================
+   ホーム全体
+=========================== */
+
+.home-container {
+    width: 100%;
+    max-width: 600px;
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    /* 下部固定ボタンと重ならない余白 */
+    padding: 30px 18px 130px;
+}
+
+/* ===========================
+   ヘッダー
+=========================== */
+
+.home-header {
+    margin-bottom: 32px;
+}
+
+.home-subtitle {
+    margin: 0 0 5px;
+
+    color: #7C9482;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.home-header h1 {
+    margin: 0;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.home-description {
+    margin: 8px 0 0;
+
+    color: #7C8780;
+    font-size: 14px;
+}
+
+/* ===========================
+   セクション
+=========================== */
+
+.home-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+
+    color: #89938B;
+    font-size: 12px;
+}
+
+/* ===========================
+   メニュー一覧
+=========================== */
+
+.home-menu {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+}
+
+/* カード共通 */
+.menu-card {
+    position: relative;
 
     display: flex;
-
     flex-direction: column;
+    justify-content: center;
 
-    gap: 20px;
+    min-height: 140px;
+
+    padding: 18px 15px;
+
+    border-radius: 18px;
+
+    color: #26352C;
+    text-decoration: none;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* アイコン */
+.menu-icon {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 32px;
+}
+
+/* タイトル */
+.menu-title {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* 説明 */
+.menu-description {
+    margin-top: 6px;
+
+    color: #758078;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* 矢印 */
+.menu-arrow {
+    position: absolute;
+
+    top: 50%;
+    right: 13px;
+
+    transform: translateY(-50%);
+
+    color: rgba(38, 53, 44, 0.4);
+
+    font-size: 25px;
+}
+
+/* ===========================
+   生活サポートの色
+=========================== */
+
+.shopping-card {
+    background: #E7F2E9;
+}
+
+.calendar-card {
+    background: #E8EFF9;
+}
+
+/* 献立ガチャは横幅いっぱい */
+.gacha-card {
+    grid-column: 1 / -1;
+
+    min-height: 115px;
+
+    background: #F8F0DF;
+}
+
+/* ===========================
+   家計簿の色
+=========================== */
+
+.accounting-section {
+    margin-top: 10px;
+}
+
+.accounting-card {
+    background: #EEEAF7;
+}
+
+/* ===========================
+   タップ時
+=========================== */
+
+.menu-card:active {
+    transform: scale(0.97);
+}
+
+/* ===========================
+   バージョン表示
+=========================== */
+
+.app-version {
+    margin-top: 30px;
+
+    color: #A0AAA2;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ===========================
+   下部固定ボタン
+=========================== */
+
+.bottom-action {
+    position: fixed;
+
+    z-index: 1000;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    /* iPhoneホームバー対応 */
+    padding-bottom: calc(
+        12px + env(safe-area-inset-bottom)
+    );
+
+    background: rgba(245, 247, 245, 0.95);
+
+    border-top: 1px solid #E3E9E3;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 家計簿入力ボタン */
+.input-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    max-width: 560px;
+
+    min-height: 58px;
+
+    border-radius: 16px;
+
+    background: #397B52;
+
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 4px 12px rgba(57, 123, 82, 0.2);
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* ＋アイコン */
+.input-button-icon {
+    font-size: 25px;
+    line-height: 1;
+}
+
+/* ボタン押下 */
+.input-button:active {
+    background: #2F6845;
+    transform: scale(0.98);
+}
+
+/* ===========================
+   PC表示
+=========================== */
+
+@media (min-width: 768px) {
+
+    .home-container {
+        padding-top: 45px;
+    }
+
+    .menu-card {
+        min-height: 155px;
+    }
+
+    .gacha-card {
+        min-height: 125px;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 5px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .input-button:hover {
+        background: #2F6845;
+    }
 
 }
 
+/* ===========================
+   家族の伝言板
+=========================== */
 
-/* メニューボタン */
+.message-board {
+    margin-top: 25px;
+    margin-bottom: 35px;
+    padding: 18px;
 
-.menu button {
+    background: #FFFFFF;
+    border-radius: 20px;
 
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.message-board-heading {
+    margin-bottom: 16px;
+}
+
+.message-board-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #26352C;
+}
+
+.message-board-heading p {
+    margin: 6px 0 0;
+    color: #89938B;
+    font-size: 12px;
+}
+
+/* 入力エリア */
+.message-form {
+    padding: 12px;
+    background: #F5F7F5;
+    border-radius: 14px;
+}
+
+.message-form textarea {
+    display: block;
     width: 100%;
+    min-height: 100px;
 
-    height: 65px;
+    padding: 12px;
 
-    font-size: 22px;
+    border: 1px solid #E1E7E1;
+    border-radius: 10px;
 
+    background: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+
+    resize: vertical;
+    outline: none;
+}
+
+.message-form textarea:focus {
+    border-color: #75A486;
+}
+
+.message-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 10px;
+}
+
+.message-form-footer span {
+    color: #929B94;
+    font-size: 11px;
+}
+
+.message-form-footer button {
+    min-width: 100px;
+    min-height: 42px;
+
+    padding: 8px 18px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #397B52;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.message-form-footer button:disabled {
+    opacity: 0.5;
+}
+
+/* 投稿一覧 */
+.message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.message-item {
+    padding: 14px;
+
+    border: 1px solid #E9EDE9;
+    border-radius: 13px;
+
+    background: #FFFFFF;
+}
+
+.message-text {
+    margin: 0;
+
+    color: #354239;
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-date {
+    margin: 10px 0 0;
+
+    color: #9AA39C;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* 編集・削除 */
+.message-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.message-actions button {
+    min-width: 55px;
+    min-height: 34px;
+
+    padding: 5px 12px;
+
+    border: 1px solid #E0E6E0;
+    border-radius: 8px;
+
+    background: #F7F9F7;
+    color: #59675D;
+
+    font-size: 12px;
+}
+
+.message-actions button:last-child {
+    color: #B65A5A;
+}
+
+/* 読み込み・空表示 */
+.message-loading,
+.message-empty {
+    margin: 12px 0;
+
+    color: #929B94;
+    font-size: 13px;
+    text-align: center;
 }
